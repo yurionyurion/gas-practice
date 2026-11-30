@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Usage_Must_Not_Be_Negative</fullName>
+    <active>true</active>
+    <errorConditionFormula>Usage__c  &lt; 0</errorConditionFormula>
+    <errorMessage>使用量に0未満の数値は入力できません。</errorMessage>
+</ValidationRule>
