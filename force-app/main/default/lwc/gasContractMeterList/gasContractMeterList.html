@@ -1,0 +1,29 @@
+<template>
+    <lightning-card title="検針履歴・請求状況一覧" icon-name="custom:custom18">
+        <lightning-button
+            slot="actions"
+            label="未請求分を一括計算"
+            variant="brand"
+            onclick={handleCalculateClick}
+            disabled={isLoading}>
+        </lightning-button>
+        
+        <div class="slds-p-around_medium">
+            <template lwc:if={isLoading}>
+                <lightning-spinner alternative-text="処理中..." size="small"></lightning-spinner>
+            </template>
+            <template lwc:if={hasRecords}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={readings}
+                    columns={columns}
+                    hide-checkbox-column>
+                </lightning-datatable>
+            </template>
+            <template lwc:else>
+                <p class="slds-text-color_weak">登録されている検針履歴がありません。</p>
+            </template>
+        </div>
+
+    </lightning-card>
+</template>
